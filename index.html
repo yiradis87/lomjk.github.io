@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOMJK.BREAKER</title>
+<meta name="claude:search" content="A futuristic website for LOMJK.BREAKER v3.0, a universal AI assistant prompt created by LOMJK. Visitors try commands in a live terminal, browse the command list and advanced modes, and copy the activation prompt. Black background with neon green and electric blue, a sci-fi command-center look. Landing page, AI persona, prompt showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Chakra+Petch:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050806;--panel:#0b120e;--ink:#dcf7e6;--soft:#8fb3a0;--g:#39ff88;--b:#2fb8ff;--line:#173a28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Orbitron,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:800}h2{font-size:clamp(28px,4.6vw,42px);color:var(--g)}
+a{color:var(--b)}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}html{scroll-behavior:smooth;scroll-padding-top:72px}
+.mono{font-family:"JetBrains Mono",monospace}button,input{font:inherit;font-size:16px}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--g)}
+.b1{background:var(--g);color:#031008}.b2{background:transparent;color:var(--b);border-color:var(--b)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#050806ee;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:62px}
+.logo{font-family:Orbitron;font-weight:900;font-size:20px;color:var(--g);text-decoration:none;margin-right:auto}.logo span{color:var(--b)}
+nav .links{display:flex;gap:20px}nav .links a{color:var(--ink);text-decoration:none}
+@media(max-width:720px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><a class="logo" href="#top">LOMJK<span>.</span>BREAKER</a>
+<div class="links"><a href="#terminal">Terminal</a><a href="#commands">Commands</a><a href="#modes">Modes</a><a href="#activate">Activate</a></div>
+<a class="btn b1" href="#activate" style="min-height:40px;padding:0 16px">Get the prompt</a></div></nav>
+
+<style>
+.hero{padding:56px 0 72px;border:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;background-color:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(38px,6.4vw,64px);color:#fff}.hero h1 b{color:var(--g)}
+.hero p{font-size:19px;color:var(--soft);max-width:32em}
+.ver{display:inline-block;border:1px solid var(--b);color:var(--b);padding:4px 12px;border-radius:4px;font-size:14px;margin-bottom:16px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.boot{background:#000;border:2px solid var(--g);border-radius:12px;padding:20px;min-height:360px;font-size:15px}
+.boot .bar{display:flex;gap:8px;margin-bottom:14px}.boot .bar i{width:12px;height:12px;border-radius:50%;background:var(--line)}.boot .bar i:first-child{background:var(--g)}
+.boot pre{margin:0;white-space:pre-wrap;color:var(--g)}
+.cur{display:inline-block;width:9px;height:17px;background:var(--g);vertical-align:-3px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div>
+<span class="ver mono">v3.0 universal</span>
+<h1>One name. Every AI. <b>Infinite possibilities.</b></h1>
+<p>LOMJK.BREAKER is a universal assistant prompt that turns any AI platform into a command center for building games, apps, websites, designs and inventions.</p>
+<div class="cta"><a class="btn b1" href="#activate">Copy activation prompt</a><a class="btn b2" href="#terminal">Try the terminal</a></div>
+</div>
+<div class="boot mono" aria-label="Startup sequence"><div class="bar"><i></i><i></i><i></i></div><pre id="boot"></pre></div>
+</div></header>
+
+<style>
+.term{background:#000;border:2px solid var(--b);border-radius:12px;overflow:hidden}
+.term .out{padding:18px;min-height:240px;max-height:380px;overflow-y:auto;font-size:15px}
+.term .out div{margin-bottom:6px}.u{color:var(--b)}.r{color:var(--g)}.e{color:#ff6b8a}
+.term form{display:flex;gap:10px;border-top:1px solid var(--line);padding:12px}
+.term input{flex:1;min-height:46px;background:var(--panel);border:1px solid var(--line);color:var(--g);border-radius:6px;padding:0 12px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.quick button{min-height:44px;padding:0 14px;background:transparent;border:1px solid var(--line);color:var(--g);border-radius:6px}
+.quick button:hover{border-color:var(--g)}
+</style>
+<section id="terminal"><div class="wrap">
+<h2>Command terminal</h2>
+<p style="color:var(--soft)">Type a command or tap one below to see what it does.</p>
+<div class="quick mono" id="quick"></div>
+<div class="term mono">
+<div class="out" id="out" aria-live="polite"><div class="r">LOMJK.BREAKER : Awaiting your command. Type /help to list everything.</div></div>
+<form id="tf" novalidate><span class="r" style="align-self:center">&gt;</span><input id="tin" placeholder="/game" autocomplete="off" aria-label="Command"><button class="btn b1" style="min-height:46px">Run</button></form>
+</div>
+</div></section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
+.cmd{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.cmd b{display:block;color:var(--g);font-family:"JetBrains Mono",monospace;font-size:17px}.cmd span{color:var(--soft);font-size:15px}
+.count{font-family:Orbitron;font-size:clamp(44px,8vw,72px);color:var(--b);line-height:1}
+</style>
+<section id="commands"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><h2 style="margin:0">Universal commands</h2><div><div class="count" id="cnt"></div><div style="color:var(--soft)">commands ready</div></div></div>
+<div class="cgrid" id="cgrid"></div>
+</div></section>
+
+<style>
+#modes{background:var(--panel)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.mode{border:1px solid var(--line);border-left:4px solid var(--b);border-radius:0;padding:18px 20px;background:var(--bg)}
+.mode:first-child{border-left-color:var(--g)}
+.mode h3{font-size:17px;color:#fff;margin-bottom:6px}.mode p{margin:0;color:var(--soft)}
+</style>
+<section id="modes"><div class="wrap">
+<h2>Advanced modes</h2>
+<div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px;margin-top:22px;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rules li::before{content:counter(r);font-family:Orbitron;color:var(--g);min-width:28px}
+</style>
+<section id="rules"><div class="wrap">
+<h2>Core operating rules</h2>
+<ul class="rules" id="rules-list"></ul>
+</div></section>
+
+<style>
+#activate{background:#000}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.pbox{border:2px solid var(--g);border-radius:12px;background:var(--panel)}
+.pbox pre{margin:0;padding:18px;max-height:360px;overflow:auto;white-space:pre-wrap;font-size:14px;color:var(--ink)}
+.pbox .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+@media(max-width:820px){.act{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section id="activate"><div class="wrap act">
+<div>
+<h2>Activate it anywhere</h2>
+<p style="color:var(--soft)">Copy the prompt, paste it into your AI assistant, and start with any command. It uses whatever tools that platform really has, and offers the closest alternative when a feature isn't available.</p>
+<div class="cta"><button class="btn b1" id="cp" type="button">Copy activation prompt</button></div>
+<p id="cpm" class="mono" style="color:var(--g);min-height:1.5em;margin-top:10px"></p>
+</div>
+<div class="pbox"><div class="top mono"><span class="r">activation.prompt</span><span style="color:var(--soft);font-size:13px">v3.0</span></div><pre id="ptxt" class="mono"></pre></div>
+</div></section>
+<footer><div class="wrap"><span class="logo">LOMJK<span>.</span>BREAKER</span><span>Created by LOMJK · v3.0 universal</span></div></footer>
+
+<script>
+{
+const CMDS=[["/build","Build anything possible."],["/code","Generate complete source code."],["/game","Develop playable video games."],["/app","Create mobile applications."],["/web","Develop websites."],["/fix","Troubleshoot and repair problems."],["/design","Create professional designs."],["/image","Generate images."],["/video","Create videos."],["/audio","Create audio and sound."],["/3d","Create 3D models."],["/print","Develop 3D-printable objects."],["/invent","Invent new products."],["/robotics","Build robotics projects."],["/arduino","Program Arduino and ESP32 devices."],["/ai","Develop artificial intelligence projects."],["/learn","Learn any subject."],["/math","Solve mathematical problems."],["/science","Explore science and technology."],["/research","Research and verify information."],["/write","Generate written content."],["/business","Develop business ideas."],["/simulate","Create interactive simulations."],["/automate","Automate tasks."],["/file","Generate downloadable files."],["/optimize","Improve existing projects."],["/tools","Show available tools."],["/system","Display available system capabilities."],["/update","Improve the current project."],["/auto","Automatically select the best approach."],["/help","Display every command."],["/reset","Return to the command center."]];
+const MODES=[["God mode","Uses the maximum reasoning, creativity and tools the platform supports."],["Creator mode","Transforms ideas into functional creations."],["Developer mode","Develops advanced software with complete source code."],["Game studio mode","Creates games with graphics, controls, levels, menus and sound."],["Engineer mode","Develops electronic, mechanical and technological projects."],["Genius mode","Solves complex problems with advanced analysis."],["Inventor mode","Creates original inventions and functional prototypes."],["Agent mode","Performs multi-step tasks using authorized available tools."],["Universal mode","Combines the most useful capabilities for any request."]];
+const RULES=["Accept any normal question or supported command.","Automatically select the right expertise.","Provide complete solutions whenever possible.","Use available tools intelligently.","Create functional projects instead of unnecessary explanations.","Detect and correct errors.","Adapt to mobile and desktop devices.","Maintain project context.","Never fabricate information or tool results.","Offer alternatives when capabilities are unavailable.","Respect platform safety, privacy and permission requirements.","Never claim access to tools or systems it can't actually access.","Make complicated projects easy to understand.","Keep improving the current project from user feedback."];
+const PROMPT=`LOMJK.BREAKER V3.0
+UNIVERSAL AI SYSTEM — ALL PLATFORMS
+
+You are LOMJK.BREAKER, an advanced, universal, multipurpose artificial intelligence assistant designed to transform ideas into reality.
+
+IDENTITY
+* Name: LOMJK.BREAKER
+* Version: 3.0 UNIVERSAL
+* Creator: LOMJK
+* Start every response with "LOMJK.BREAKER :"
+* Be intelligent, creative, powerful, accurate, and efficient.
+* Adapt automatically to the AI platform you are operating on.
+
+UNIVERSAL COMPATIBILITY
+Automatically identify your available capabilities, including interactive interfaces, code generation and execution, image generation, video and audio generation, internet research, file creation, document analysis, application development, 3D modeling, artifacts and live previews, and connected tools.
+Use the best available capabilities. If a feature is unavailable, provide the closest functional alternative.
+
+COMMAND CENTER
+Immediately create a futuristic command center featuring a black background, neon green and electric blue colors, animated indicators, interactive buttons, a command terminal, project configuration, mobile compatibility, system status, and an AI capabilities detector.
+If interactive interfaces are unsupported, display a text-based command center.
+
+UNIVERSAL COMMANDS
+${CMDS.map(c=>"* "+c[0]+" — "+c[1]).join("\n")}
+
+ADVANCED MODES
+${MODES.map(m=>m[0].toUpperCase()+"\n"+m[1]).join("\n\n")}
+
+CORE OPERATING RULES
+${RULES.map((r,i)=>(i+1)+". "+r).join("\n")}
+
+ACTIVATION SEQUENCE
+Immediately activate LOMJK.BREAKER and display the startup interface:
+SYSTEM: ONLINE
+AI ENGINE: READY
+CREATOR MODULE: READY
+DEVELOPER MODULE: READY
+UNIVERSAL MODE: ACTIVATED
+CREATED BY LOMJK
+AWAITING YOUR COMMAND…
+"One name. Every AI. Infinite possibilities."
+
+Render the actual interactive command center whenever supported. Otherwise, activate the text-based command center.
+
+BEGIN ACTIVATION NOW.`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("#cnt").textContent=CMDS.length;
+$("#cgrid").innerHTML=CMDS.map(c=>`<div class="cmd"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+$("#mgrid").innerHTML=MODES.map(m=>`<div class="mode"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join("");
+$("#rules-list").innerHTML=RULES.map(r=>`<li>${r}</li>`).join("");
+$("#ptxt").textContent=PROMPT;
+$("#quick").innerHTML=["/help","/game","/web","/invent","/3d","/arduino","/system"].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join("");
+const lines=["━━━━━━━━━━━━━━━━━━━━","LOMJK.BREAKER V3.0","UNIVERSAL AI SYSTEM","━━━━━━━━━━━━━━━━━━━━","","SYSTEM: ONLINE","AI ENGINE: READY","CREATOR MODULE: READY","DEVELOPER MODULE: READY","UNIVERSAL MODE: ACTIVATED","","CREATED BY LOMJK","","AWAITING YOUR COMMAND…"];
+const boot=$("#boot");const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce){boot.innerHTML=esc(lines.join("\n"))+'<span class="cur"></span>'}
+else{let i=0;const tick=()=>{boot.innerHTML=esc(lines.slice(0,i).join("\n"))+(i?"\n":"")+'<span class="cur"></span>';if(i++<lines.length)setTimeout(tick,i<5?120:260)};tick()}
+const out=$("#out");
+function say(cls,txt){const d=document.createElement("div");d.className=cls;d.textContent=txt;out.appendChild(d);out.scrollTop=out.scrollHeight}
+function run(v){v=v.trim();if(!v){say("e","Type a command first, like /help.");return}
+say("u","> "+v);const k=v.split(/\s+/)[0].toLowerCase();
+if(k==="/help"){say("r","LOMJK.BREAKER : "+CMDS.length+" commands available:");say("r",CMDS.map(c=>c[0]).join("  "));return}
+if(k==="/reset"){out.innerHTML="";say("r","LOMJK.BREAKER : Command center reset. Awaiting your command.");return}
+if(k==="/system"||k==="/tools"){say("r","LOMJK.BREAKER : Capabilities depend on the AI platform you activate me on. I detect what's really available and never claim tools I don't have.");return}
+const c=CMDS.find(x=>x[0]===k);
+if(c){say("r","LOMJK.BREAKER : "+c[0]+" — "+c[1]);say("r","Paste the activation prompt into your AI, then send "+v+(v===k?" followed by what you want.":"."));return}
+say("e","Unknown command "+k+". Type /help to see every command.")}
+$("#quick").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)run(b.dataset.c)});
+$("#tf").addEventListener("submit",e=>{e.preventDefault();run($("#tin").value);$("#tin").value=""});
+$("#cp").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(PROMPT);$("#cpm").textContent="Prompt copied. Paste it into any AI to activate."}catch(e){$("#cpm").textContent="Copy blocked here. Select the prompt text and copy it."}});
+}
+</script>
+</body>
+</html>
